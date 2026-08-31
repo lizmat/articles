@@ -67,4 +67,4 @@ These are exciting times for the Raku core team.  The RakuAST project was starte
 * Stefan Seifert
 * Jonathan Worthington
 
-It's good to see it finally coming to an initial completion, and fruition!
+It's good to see it finally coming to an initial completion, and fruition!  And a **big** thank you for all the people involved in getting this together!
