@@ -34,9 +34,9 @@ Freeing up the `macro` keyword would also allow more experimentation in implemen
 
 #### Slangs
 
-Raku slangs always effectively sub-classed the grammar of the Raku Programming Language.  Since that grammar has changed (a lot) internally, unaltered slang code will most likely simply not work because it is not attaching to the right hooks in the new grammar.  Finding the right hooks in the new Raku grammar, is not something that can be done automatically.  But there are a whole lot of [slangs in the ecosystem](https://raku.land/?q=Slang) that can be checked for inspiration.
+Raku slangs always effectively sub-classed the grammar of the Raku Programming Language.  Since that grammar has changed (a lot) internally, unaltered slang code will most likely simply not work because it is not attaching to the right hooks in the new grammar.  Finding the right hooks in the new Raku grammar is not something that can be done automatically or programmatically.  But there are a whole lot of [slangs in the ecosystem](https://raku.land/?q=Slang) that can be checked for inspiration.
 
-But more importantly, there's a moduld called [Slangify](https://raku.land/zef:lizmat/Slangify) that will at least simplify the way a slang can be acivated (after having found the right hooks in the new Raku grammar).
+But more importantly, there's a module called [Slangify](https://raku.land/zef:lizmat/Slangify) that will at least simplify the way a slang can be activated (after having found the right hooks in the new Raku grammar).
 
 #### Depending on some P5xxx modules
 
@@ -52,7 +52,7 @@ It could well be that the core team has missed some other migration issues.  Suc
 
 ## Please Test!
 
-If you have a code base that stays up to date on getting the most recent Rakudo implementation, you should test whether it works with RakuAST.  If you are on the moste recent 2026.08 release of Rakudo, you only need to add `RAKUDO_RAKUAST=1` to the environment.
+If you have a code base that stays up to date on getting the most recent Rakudo implementation, you should test whether it works with RakuAST.  If you are on the most recent 2026.08 release of Rakudo, you only need to add `RAKUDO_RAKUAST=1` to the environment.
 
 ## Conclusion
 
