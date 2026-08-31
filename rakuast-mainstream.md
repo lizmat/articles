@@ -1,6 +1,6 @@
 # Mainstreaming RakuAST
 
-Yes, it looks like the next release of Rakudo (2026.09, tentatively planned for 26 September) will be the first [Rakudo release](https://rakudo.org/news) that will use the new Raku backend (based on a new grammar producing RakuAST) as the default when compiling a Raku program.  Until then one had to specify the `RAKUDO_RAKUAST=1` environment variable to activate the new backend.
+Yes, it looks like the next release of Rakudo (2026.09, tentatively planned for 26 September) will be the first [Rakudo release](https://rakudo.org/news) that will use the new Raku backend (based on a new grammar producing RakuAST) as the default when compiling a writting in the [Raku Programming Language](https://raku.org).  Until then one had to specify the `RAKUDO_RAKUAST=1` environment variable to activate the new backend.
 
 It is a **major** step towards releasing the next Raku language level, tentatively still called "6.e" for historical reasons, later this year.
 
@@ -56,7 +56,9 @@ If you have a code base that stays up to date on getting the most recent Rakudo 
 
 ## Conclusion
 
-These are exciting times for the Raku core team.  The RakuAST project was started by *Jonathan Worthington* in 2020, with the help of a [grant](https://news.perlfoundation.org/post/gp_rakuast).  Since then, many people have worked on the RakuAST project over the years (in alphabetical order):
+These are exciting times for the Raku core team.
+
+The RakuAST project was started by *Jonathan Worthington* in 2020, with the help of a [grant](https://news.perlfoundation.org/post/gp_rakuast).  Since then, many people have worked on the RakuAST project over the years, producing over 4400 commits!  The people in question (in alphabetical order):
 
 * Vadim Belman
 * Brad Gilbert
