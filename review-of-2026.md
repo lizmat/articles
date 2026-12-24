@@ -23,7 +23,7 @@ This also made it necessary to change the name of the weekly blog post about the
 
 What Mutsu and Raku++ also bring, is the capability of running Raku programs **in the browser**, as can be seen on te [Raku Playground](https://raku.online) and [Raku Koans](https://koans.app/#/raku/), an interactive way to test your knowledge of the Raku Programming Language (by *Naoum Hankache* of [Raku Guide](https://raku.guide) fame).
 
-Having the capability to run Raku in the browser with Mutsu and Raku++, also made it painfully clear that the Rakudo Javascript backend had bitrotted beyond repair.  If therefor has been removed from the Rakudo code base.
+Having the capability to run Raku in the browser with Mutsu and Raku++, also made it painfully clear that the Rakudo Javascript backend had bitrotted beyond repair.  If therefor has been removed from the Rakudo code base in the upcoming 2026.12 release.
 
 ### Associated Advent Posts
 
@@ -34,6 +34,8 @@ These Raku Advent blog posts all refer to these new developments:
 - [Raku for the web, for both backend and frontend](https://raku-advent.blog/2026/12/14/day-14-raku-for-the-web/) by *Andrew Shitov*.
 - [Rakudo vs Raku++ vs Mutsu](https://raku-advent.blog/2026/12/16/day-16-rakudo-vs-raku-vs-mutsu/) by *Anton Antonov*.
 - [A Product Tree for Christmas: Fast Factorials under different Raku engines](https://raku-advent.blog/2026/12/22/day-22-a-product-tree-for-christmas-fast-factorials-under-different-raku-engines/) by *Andrew Shitov*.
+
+Pretty sure the last hasn't been said on this :-)
 
 ## Raku Foundation
 
@@ -46,51 +48,62 @@ But there is now an Executive Board (in alphabetical order):
 - Elizabeth Mattijsen (lizmat)
 - Tadeusz Sośnierz (tadzik)
 
-With [Regulations](https://codeberg.org/RakuFoundation/FoundationDocuments/src/branch/main/RakuFoundationRegulations.md).
+With [Regulations](https://codeberg.org/RakuFoundation/FoundationDocuments/src/branch/main/RakuFoundationRegulations.md) that call for the election of a Supervisory Board in January.  That will be the first of such yearly elections.  Stay tuned for more information!
+
+The Raku Foundation can only do its work with your support, especially financially.  So please consider doing a i[donation](https://raku.foundation/Donations)!
 
 ## Rakudo
+
 
 Rakudo: 1953
 NQP: 112
 MoarVM: 221
 Doc: 201
 
-Rakudo saw about 2450 commits (MoarVM, NQP, Rakudo, doc) this year, which is about 25% **more** than 2025.
+And now for some tech news: Rakudo saw about 2450 commits (MoarVM, NQP, Rakudo, doc) this year, which is about 25% **more** than 2025.
 
-About 65% of the Rakudo commits were in the development of RakuAST (up from 58% in 2025) although it is now getting a lot harder to track as the RakuAST backend has become default in September (2026.09 release), so changes to the backend are no longer marked as RakuAST specific.
+About 65% of the Rakudo commits were in the development of RakuAST (up from 58% in 2025) although it is now getting a lot harder to track as the RakuAST backend has become default in September (2026.09 release), so many changes to the backend have no longer been marked as RakuAST specific.
 
 About **65%** of the commits in Rakudo have been done by *Nick Logan*, and about 30% by *Elizabeth Mattijsen*.  Many kudos to them and the other people contributing to the development of Rakudo!
 
-The 2026.12 release of Rakudo (to be released on 26/27 December) will be the first release of Rakudo that has the original backend removed, thus making the RakuAST based backend the only optioni when running Rakudo.
+The 2026.12 release of Rakudo (to be released on 26/27 December) will be the first release of Rakudo that has the original backend removed, thus making the RakuAST based backend the only option when running Rakudo.
 
 ### Under the hood, behind the scenes
 
-*Shimmerfairy* developed an update of the MoarVM Unicode support from 17.0 to 18.0. This includes support for some new emojis such as FINGERPRINT 🫆, SPLATTER 🫟, HARP 🪉. This means that all of the [changes](https://www.unicode.org/versions/Unicode18.0.0/#Migration) of [Unicode 18](https://www.unicode.org/versions/Unicode18.0.0/) were implemented to a very high degree. Again, quite a feat and kudos to *Shimmerfairy* for taking care of this again!
+*Shimmerfairy* developed an update of the MoarVM Unicode support from 17.0 to 18.0. This includes support for some new emojis such as LIGHTHOUSE 🛙, MONARCH BUTTERFLY 🫌, NET WITH HANDLE 🪍..  This means that all of the [changes](https://www.unicode.org/versions/Unicode18.0.0/#Migration) of [Unicode 18](https://www.unicode.org/versions/Unicode18.0.0/) were implemented to a very high degree. Again, quite a feat and kudos to *Shimmerfairy* for taking care of this again!
 
-*Patrick Böker* was **really** busy this year: new script runners not only made execution of CLI-scripts a bit faster, it also made it possible to run CLI-scripts on Windows without any issues.
-
-Sadly, the JVM backend has **not** seen any updates the past year.  The Javascript backend had bitrotted and started to be a maintenance burden.  It was therefor removed with the Rakudo 2026.11 release.  If no further support is given to the Rakudo JVM backend, it will most likely be removed sometime in 2027.
-
-
-
-
-
+Sadly, the JVM backend has **not** seen any updates the past year.  If no further support is given to the Rakudo JVM backend, it will most likely be removed sometime in 2027.
 
 ## New features in 6.d
 
-The most notable new features in the default language level:
+As *Elizabeth Mattijsen* described in ["6.e: Then What?"](https://raku-advent.blog/2026/12/18/day-18-6-e-then-what/), additional features should be implemented in the **next** language level only.  This year we weren't there yet, so quite a few features were still added to 6.d language level.
 
-- Add support for `%*SUB-MAIN-OPTS<dash-as-STDIN>`
-- QuantHashes can now be parameterized with coercive types
+The most notable new features were:
+
+### Add support for `%*SUB-MAIN-OPTS<dash-as-STDIN>`
+
+In 6.e the single dash as a command line parameter will no longer be considered to be representing standard input.  To activate this Unix-centric feature in the future in scripts, one would have to specify the dynamic variable `%*SUB-MAIN-OPTS` with the key "dash-as-STDIN" with a true value in order to get the pre-6.e behaviour.
+
+### `QuantHash`es can now be parameterized with coercive types
+
+In 2025 it had already become possible to parameterize QuantHashes, but not with coercive types (such as `Int(Str)`, a type that accepts `Str` and converts to `Int`).
+
+### `Code.assuming` based on synthetic RakuAST creation
+
+The argument priming logic in Raku provided by the [`.assuming`](https://docs.raku.org/routine/assuming) method, which allows you to create new `Callable`s from a given function, is now implemented by creating synthetic RakuAST trees.  This fixed a number of outstanding issues, and improved performance significantly.  For core developers a new environment variable `RAKUDO_ASSUMING_DEBUG` can be set to check what RakuAST was created for every call to `.assuming`.
+
+### Add CallFrame.language-revision
+
+
 - Add :without-backtrace named argument to die
 - Add CallFrame.language-revision
-- Add obituary for Clifton Wood
 - MVM_JIT_PERF_DUMP to get JITDUMP data
-- Code.assuming now based on synthetic RakuAST creation, with RAKUDO_ASSUMING_DEBUG
 - %a/%A (C99 hex float) support
 - Add support for shaped, ragged arrays
 - Implement multidimensional shaped hashes
 - Add IO::Path.resolve-inside method
+
+- Add obituary for Clifton Wood
 
 ### Support for pseudo-terminals (PTY)
 
@@ -136,11 +149,21 @@ Please be sure to mention the **#rakulang** tag when posting about the [Raku Pro
 
 ### Conference / Core Summit
 
-Sadly it has not been possible to organize a Raku Conference (neither in-person or online) or a Core Summit this year.  Hoping for better times next year!  It just really depends on people wanting to put in the effort!
+Sadly it has not been possible to organize a Raku Conference (either in-person or online) or a Core Summit this year.  Hoping for better times next year!  It just really depends on people wanting to put in the effort!
 
 ### Weekly
 
 The [Raku Weekly News](https://rakuweekly.blog/blog-feed/) (formerly known as Raku**do** Weekly News) was brought to you by *Steve Roe* in the 1st half of 2026, and is now being published by *Elizabeth Mattijsen* again.
+
+### CCR project
+
+Raku's [Collect, Conserve, Remaster project](https://raku.github.io/CCR/Remaster/) now directly allows you to read remastered versions of old blog posts.
+
+### Sparky
+
+https://raku.land/zef:sp1983/Sparky
+https://docs.rockylinux.org/10/guides/automation/sparky_getting_started/
+
 
 ### Problem Solving
 
@@ -154,7 +177,7 @@ The [Problem Solving repository](https://github.com/Raku/problem-solving?tab=rea
 - [Should we make breaking changes to the regex engine along with RakuAST?](https://github.com/Raku/problem-solving/issues/528)
 - [No way to read input from the terminal without echoing it](https://github.com/Raku/problem-solving/issues/530)
 
-Please, don't be shy and have your voice heard!
+In January *Elizabeth Mattijsen* organised several [Raku Resolutions](https://dev.to/lizmat/raku-resolutions-17g7) online mini-conferences to find resolutions to (long-standing) problem solving issues.  Unfortunately this initiative died out after 3 meetings.
 
 ## Summary
 
