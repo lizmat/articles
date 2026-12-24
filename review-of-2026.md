@@ -100,7 +100,7 @@ In 6.e the single dash as a command line parameter will no longer be considered 
 
 ### `QuantHash`es can now be parameterized with coercive types
 
-In 2025 it had already become possible to parameterize QuantHashes, but not with coercive types (such as `Int(Str)`, a type that accepts `Str` and converts to `Int`).  Available from the Rakudo 2026.09 release.
+In 2025 it had already become possible to parameterize [QuantHash](https://docs.raku.org/type/QuantHash)es, but not with coercive types (such as `Int(Str)`, a type that accepts `Str` and converts to `Int`).  Available from the Rakudo 2026.09 release.
 
 ### `Code.assuming` based on synthetic RakuAST creation
 
@@ -205,7 +205,7 @@ In January *Elizabeth Mattijsen* organised several [Raku Resolutions](https://de
 
 ## Summary
 
-Looking back, again an amazing amount of work has been done in 2026!  And not only on the technical side of things!
+Looking back, again an amazing amount of work has been done in 2026!  And not only on the technical side of things!  Many kudos to everyone involved!
 
 2027 will be a year with many changes and developments!  Looking forward to it already!
 
