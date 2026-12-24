@@ -4,18 +4,18 @@ How time flies. Yet another year has flown by.
 
 ## New implementations
 
-The big news of 2026 is that there are now **three** additional implementations of the Raku Programming Language in development.  All of these additional implementations were started in 2026 and produced an executable that is able to run at least a very significant part of [roast, the Official Raku Test Suite](https://github.com/raku/roast#the-official-raku-test-suite).
+The big news of 2026 is that there are now **three** additional implementations of the Raku Programming Language in development.  All of these additional implementations were started in 2026 and produce an executable that is able to run at least a very significant part of [roast, the Official Raku Test Suite](https://github.com/raku/roast#the-official-raku-test-suite).
 
 In order of the project start date:
 - [Mutsu](https://tokuhirom.github.io/mutsu/) by *Tokuhiro Matsuno*.  A Raku implementation in [Rust](https://rust-lang.org).
 - [Raku++](https://deepsoft.online/software/rakupp) by *Andrew Shitov*.  A Raku implementation in plain C++17 without third-party dependencies.
 - [MicroRaku](https://opsbr.github.io/microraku/) by *Ryosuke Iwanaga*.  Raku 6.d for programs that fit on a small board.
 
-What all of these implementations have in common, is the extensive use of LLMs in the development of the implementations.
+What all of these new implementations have in common is the extensive use of LLMs in their development.
 
 ### Collateral effects
 
-The development of alternate implementations also de-facto makes [Rakudo](https://rakudo.org) a reference implementation of the Raku Programming Language, which brings additional responsibilities and need for coordination between development teams.
+The development of alternate implementations also de-facto makes [Rakudo](https://rakudo.org) a reference implementation of the Raku Programming Language.  Which brings additional responsibilities and need for coordination between development teams.
 
 *Andrew Shitov* discussed the effects on testing in ["Raku beyond Roast: what is enough?"](https://raku-advent.blog/2026/12/06/day-6-raku-beyond-roast-what-is-enough/).
 
@@ -96,19 +96,19 @@ The most notable new features were:
 
 ### Add support for `%*SUB-MAIN-OPTS<dash-as-STDIN>`
 
-In 6.e the single dash as a command line parameter will no longer be considered to be representing standard input.  To activate this Unix-centric feature in the future in scripts, one would have to specify the dynamic variable `%*SUB-MAIN-OPTS` with the key "dash-as-STDIN" with a true value in order to get the pre-6.e behaviour.
+In 6.e the single dash as a command line parameter will no longer be considered to be representing standard input.  To activate this Unix-centric feature in the future in scripts, one would have to specify the dynamic variable [`%*SUB-MAIN-OPTS`](https://docs.raku.org/language/create-cli#%*SUB-MAIN-OPTS) with the key "dash-as-STDIN" with a true value in order to get the pre-6.e behaviour.
 
 ### `QuantHash`es can now be parameterized with coercive types
 
-In 2025 it had already become possible to parameterize QuantHashes, but not with coercive types (such as `Int(Str)`, a type that accepts `Str` and converts to `Int`).
+In 2025 it had already become possible to parameterize QuantHashes, but not with coercive types (such as `Int(Str)`, a type that accepts `Str` and converts to `Int`).  Available from the Rakudo 2026.09 release.
 
 ### `Code.assuming` based on synthetic RakuAST creation
 
-The argument priming logic in Raku provided by the [`.assuming`](https://docs.raku.org/routine/assuming) method, which allows you to create new `Callable`s from a given function, is now implemented by creating synthetic RakuAST trees.  This fixed a number of outstanding issues, and improved performance significantly.  For core developers a new environment variable `RAKUDO_ASSUMING_DEBUG` can be set to check what RakuAST code was created for every call to `.assuming`.
+The argument priming logic in Raku provided by the [`.assuming`](https://docs.raku.org/routine/assuming) method, which allows you to create new `Callable`s from a given function, is now implemented by creating synthetic RakuAST trees.  This fixed a number of outstanding issues, and improved performance significantly.  For core developers a new environment variable `RAKUDO_ASSUMING_DEBUG` can be set to check what RakuAST code was created for every call to `.assuming`.  Available from the Rakudo 2026.06 release.
 
 ### Add `CallFrame.language-revision`
 
-Mainly intended for internal usage, but can be handy for module developers as well: the `language-revision` method on a [`CallFrame`](https://docs.raku.org/routine/callframe) returns the language revision under which that callframe is running: 1 for 6.c, 2 for 6.d, 3 for 6.e.PREVIEW (and 6.e in the future).  Note these are numeric values so that this won't affect any future changes to versioning names.
+Mainly intended for internal usage, but can be handy for module developers as well: the `language-revision` method on a [`CallFrame`](https://docs.raku.org/routine/callframe) returns the language revision under which that callframe is running: 1 for 6.c, 2 for 6.d, 3 for 6.e.PREVIEW (and 6.e in the future).  Note these are numeric values so that this won't affect any future changes to versioning names.  Available from the Rakudo 2026.03 release.
 
 ### Add `IO::Path.resolve-inside` method
 
@@ -116,7 +116,7 @@ The [`IO::Path.resolve`](https://docs.raku.org/type/IO/Path#method_resolve) meth
 
 ### Add `%a` / `%A` (C99 hex float) support
 
-Thanks to *Dan Kogai* Rakudo now also supports the `%a` / `%A` formats for C99 hex floats in the [`sprintf` family](https://docs.raku.org/routine/sprintf).
+Thanks to *Dan Kogai* Rakudo now also supports the `%a` / `%A` formats for C99 hex floats in the [`sprintf` family](https://docs.raku.org/routine/sprintf).  Available from the 2026.08 release.
 
 ### Several NQP regex fixes
 
@@ -128,11 +128,12 @@ Previously, shaped arrays could only have fixed sizes.  *Nick Logan* implemented
 
 ### Support for multi-dimensional shaped hashes
 
-Around the same time *Nick Logan* also implemented support for multi-dimensional shaped hashes.  Alas, the only documentation for this can only be gleaned from the commit messages as of yet.
+Around the same time *Nick Logan* also implemented support for multi-dimensional shaped hashes.  Alas, the only documentation for this can only be gleaned from the commit messages as of yet.  Available from the 2026.09 release.
 
 ### JITDUMP data
 
 *Timo Paulssen* implemented support for the `MVM_JIT_PERF_DUMP` environment variable in MoarVM, which creates [JITDUMP](https://github.com/torvalds/linux/blob/master/tools/perf/Documentation/jitdump-specification.txt) compatible files from execution of Raku programs with the [`JIT`](https://en.wikipedia.org/wiki/Just-in-time_compilation) enabled.
+Supported from the 2026.05 release.
 
 ### `die` without backtrace
 
@@ -205,5 +206,7 @@ In January *Elizabeth Mattijsen* organised several [Raku Resolutions](https://de
 ## Summary
 
 Looking back, again an amazing amount of work has been done in 2026!  And not only on the technical side of things!
+
+2027 will be a year with many changes and developments!  Looking forward to it already!
 
 And on that note: Слава Україні!  Героям слава!
