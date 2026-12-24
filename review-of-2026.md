@@ -4,7 +4,7 @@ How time flies. Yet another year has flown by.
 
 ## New implementations
 
-The big news of 2026 is that there are now **four** implementations of the Raku Programming Language in development.  All of these implementations were started in 2026 and produced an executable that is able to run at least a very significant part of [roast, the Official Raku Test Suite](https://github.com/raku/roast#the-official-raku-test-suite).
+The big news of 2026 is that there are now **three** additional implementations of the Raku Programming Language in development.  All of these additional implementations were started in 2026 and produced an executable that is able to run at least a very significant part of [roast, the Official Raku Test Suite](https://github.com/raku/roast#the-official-raku-test-suite).
 
 In order of the project start date:
 - [Mutsu](https://tokuhirom.github.io/mutsu/) by *Tokuhiro Matsuno*.  A Raku implementation in [Rust](https://rust-lang.org).
@@ -21,9 +21,9 @@ The development of alternate implementations also de-facto makes [Rakudo](https:
 
 This also made it necessary to change the name of the weekly blog post about the Raku Programming Language to [Raku Weekly](https://rakuweekly.blog).
 
-What Mutsu and Raku++ also bring, is the capability of running Raku programs **in the browser**, as can be seen on te [Raku Playground](https://raku.online) and [Raku Koans](https://koans.app/#/raku/), an interactive way to test your knowledge of the Raku Programming Language (by *Naoum Hankache* of [Raku Guide](https://raku.guide) fame).
+What Mutsu and Raku++ also bring, is the capability of running Raku programs **in the browser**, as can be seen on the [Raku Playground](https://raku.online) and [Raku Koans](https://koans.app/#/raku/), an interactive way to test your knowledge of the Raku Programming Language (by *Naoum Hankache* of [Raku Guide](https://raku.guide) fame).
 
-Having the capability to run Raku in the browser with Mutsu and Raku++, also made it painfully clear that the Rakudo Javascript backend had bitrotted beyond repair.  If therefor has been removed from the Rakudo code base in the upcoming 2026.12 release.
+Having the capability to run Raku in the browser with Mutsu and Raku++, also made it painfully clear that the Rakudo Javascript backend had bitrotted beyond repair.  If therefore has been removed from the Rakudo code base in the upcoming 2026.12 release.
 
 ### Associated Advent Posts
 
@@ -39,7 +39,7 @@ Pretty sure the last hasn't been said on this :-)
 
 ## Raku Foundation
 
-On the first of May 2026 the [Raku Foundation](https://raku.foundation) was officially incorporated as a "stichting" in the Netherlands.  Due to several legal, administrative and red tape hurdles, this too *way* longer to get together than was initially anticipated.  Trying to register a Dutch foundation with only one board member living in the Netherlands was not something notary publics or Chamber of Commerces are used to.
+On the first of May 2026 the [Raku Foundation](https://raku.foundation) was officially incorporated as a "stichting" in the Netherlands.  Due to several legal, administrative and red tape hurdles, this took *way* longer to get together than was initially anticipated.  Even after the initial registration of the "stichting", it took several months to officially register all of the Executive Board members and to get a bank account.  Trying to register a Dutch foundation with only one board member living in the Netherlands was not something notary publics, Chamber of Commerces or Dutch banks are apparently used to.
 
 But there is now an Executive Board (in alphabetical order):
 - Patrick Böker (patrickb)
@@ -50,19 +50,25 @@ But there is now an Executive Board (in alphabetical order):
 
 With [Regulations](https://codeberg.org/RakuFoundation/FoundationDocuments/src/branch/main/RakuFoundationRegulations.md) that call for the election of a Supervisory Board in January.  That will be the first of such yearly elections.  Stay tuned for more information!
 
-The Raku Foundation can only do its work with your support, especially financially.  So please consider doing a i[donation](https://raku.foundation/Donations)!
+The Raku Foundation can only do its work with your support, especially financially.  So please consider doing a [donation](https://raku.foundation/Donations)!
+
+## Sparky
+
+The [Sparky](https://raku.land/zef:sp1983/Sparky) project, providing a flexible and minimalist continuous integration server and distributed tasks runner written in Raku, has [been adopted](https://docs.rockylinux.org/10/guides/automation/sparky_getting_started/) by the [Rocky Linux distribution](https://rockylinux.org) for their automated use-case testing against Rocky Linux.
+
+Some of Sparky's features that will interest sysadmins:
+- Defining jobs scheduling times in crontab style
+- Triggering jobs using external APIs and custom logic
+- Jobs scenarios are pure Raku code with additional support of Sparrow6 automation framework
+- Use of plugins on different programming languages
+
+It's great to see use cases like these for Raku becoming mainstream!
 
 ## People who will be missed
 
-In May it became clear that *Clifton Wood* (aka *Xliff*) had [passed away](https://github.com/rakudo/rakudo/blob/main/IN-MEMORIAM.md#clifton-bryant-wood-xliff) in July 2025.  It's hard to keep track of reasons why people aren't in touch with the Raku Community anymore.  Please keep better track of each other!
+In May it became clear that *Clifton Wood* (aka *Xliff*) had [passed away](https://github.com/rakudo/rakudo/blob/main/IN-MEMORIAM.md#clifton-bryant-wood-xliff) in July 2025.  It's hard to keep track of reasons why people aren't in touch with the Raku Community anymore.  We should be keeping better track of each other!
 
 ## Rakudo
-
-
-Rakudo: 1953
-NQP: 112
-MoarVM: 221
-Doc: 201
 
 And now for some tech news: Rakudo saw about 2450 commits (MoarVM, NQP, Rakudo, doc) this year, which is about 25% **more** than 2025.
 
@@ -74,7 +80,11 @@ The 2026.12 release of Rakudo (to be released on 26/27 December) will be the fir
 
 ### Under the hood, behind the scenes
 
-*Shimmerfairy* developed an update of the MoarVM Unicode support from 17.0 to 18.0. This includes support for some new emojis such as LIGHTHOUSE 🛙, MONARCH BUTTERFLY 🫌, NET WITH HANDLE 🪍..  This means that all of the [changes](https://www.unicode.org/versions/Unicode18.0.0/#Migration) of [Unicode 18](https://www.unicode.org/versions/Unicode18.0.0/) were implemented to a very high degree. Again, quite a feat and kudos to *Shimmerfairy* for taking care of this again!
+*Shimmerfairy* developed an update of the MoarVM Unicode support from 17.0 to 18.0. This includes support for some new emojis such as LIGHTHOUSE 🛙, MONARCH BUTTERFLY 🫌, NET WITH HANDLE 🪍.
+
+> If you didn't see these emojis, then you probably need to upgrade your OS to a version that does support Unicode 18.0  :-)
+
+This means that all of the [changes](https://www.unicode.org/versions/Unicode18.0.0/#Migration) of [Unicode 18](https://www.unicode.org/versions/Unicode18.0.0/) were implemented to a very high degree. Again, quite a feat and kudos to *Shimmerfairy* for taking care of this again!
 
 Sadly, the JVM backend has **not** seen any updates the past year.  If no further support is given to the Rakudo JVM backend, it will most likely be removed sometime in 2027.
 
@@ -94,7 +104,7 @@ In 2025 it had already become possible to parameterize QuantHashes, but not with
 
 ### `Code.assuming` based on synthetic RakuAST creation
 
-The argument priming logic in Raku provided by the [`.assuming`](https://docs.raku.org/routine/assuming) method, which allows you to create new `Callable`s from a given function, is now implemented by creating synthetic RakuAST trees.  This fixed a number of outstanding issues, and improved performance significantly.  For core developers a new environment variable `RAKUDO_ASSUMING_DEBUG` can be set to check what RakuAST was created for every call to `.assuming`.
+The argument priming logic in Raku provided by the [`.assuming`](https://docs.raku.org/routine/assuming) method, which allows you to create new `Callable`s from a given function, is now implemented by creating synthetic RakuAST trees.  This fixed a number of outstanding issues, and improved performance significantly.  For core developers a new environment variable `RAKUDO_ASSUMING_DEBUG` can be set to check what RakuAST code was created for every call to `.assuming`.
 
 ### Add `CallFrame.language-revision`
 
@@ -114,7 +124,7 @@ Thanks to *Dan Kogai* Rakudo now also supports the `%a` / `%A` formats for C99 h
 
 ### Support for shaped arrays 
 
-Previously, shaped arrays could only have fixed sizes.  *Nick Logan* implemented support for unlimited dimensions as part of a shaped array (so called "shaped ragged arrays").  So a definition such as `my @a[2,*,4];` are now allowed, with the second dimension can have arrays of any number of elements, but each of those arrays has 4 elements.  Available from the 2026.08 release.
+Previously, shaped arrays could only have fixed sizes.  *Nick Logan* implemented support for unlimited dimensions as part of a shaped array (so called "shaped ragged arrays").  So a definition such as `my @a[2,*,4];` are now allowed, in which the second dimension can have arrays of any number of elements, but each of those arrays is constrained to exactly 4 elements.  Available from the 2026.08 release.
 
 ### Support for multi-dimensional shaped hashes
 
@@ -142,6 +152,26 @@ According to [raku.land](https://raku.land/stats) in 2026, *668* Raku modules ha
 
 The [Raku Documentation Project](https://github.com/raku/doc?tab=readme-ov-file#official-documentation-of-raku) has remained active, with more than 200 commits in 2026!  But with the 6.e language level release coming in March 2027, a lot of work will need to be done to keep everything up-to-date.  So if you see a problem with the Raku documentation, please make at least an issue for it.  Or even better, a Pull Request!  You can now actually do this from the page on the [Raku documentation website](https://docs.raku.org) by clicking on the ✐ (pencil) in the upper right corner of a documentation page!
 
+### Books
+
+*Andrew Shitov* made all of the books that they've written [available for online reading](https://andrewshitov.com/raku-books/).  A few of the more recent:
+
+#### The complete course of the Raku Programming Language
+
+Many years ago a grant proposal was made to create a [complete course with exercises].  This grant was this year complete and resulted in [The Complete Course of the Raku Programming Language](https://andrewshitov.com/raku-books/the-raku-course/).
+
+#### Raku One-Liners
+
+[Short, powerful Raku programs](https://andrewshitov.com/raku-books/raku-one-liners/).  Command-line one-liners for files, numbers, strings, and dates, a tour of the language’s most expressive syntax, a round of Raku golf, and a look behind floating-point arithmetic.
+
+#### Using Raku: 100 Programming Challenges
+
+[100 programming challenges solved in Raku](https://andrewshitov.com/raku-books/using-raku/).  String handling, numbers, aggregate data, regexes and grammars, dates, and parallel computing — each with a runnable solution.
+
+#### Creating a Compiler in Raku
+
+[A step-by-step coding essay that builds a working compiler in Raku](https://andrewshitov.com/raku-books/creating-a-compiler-in-raku/). From a tiny translator through grammars, actions, and an abstract syntax tree to a full calculator and interpreter.
+
 ### Social Media
 
 Please be sure to mention the **#rakulang** tag when posting about the [Raku Programming Language](https://raku.org)!
@@ -157,12 +187,6 @@ The [Raku Weekly News](https://rakuweekly.blog/blog-feed/) (formerly known as Ra
 ### CCR project
 
 Raku's [Collect, Conserve, Remaster project](https://raku.github.io/CCR/Remaster/) now directly allows you to read remastered versions of old blog posts.
-
-### Sparky
-
-https://raku.land/zef:sp1983/Sparky
-https://docs.rockylinux.org/10/guides/automation/sparky_getting_started/
-
 
 ### Problem Solving
 
