@@ -1,17 +1,17 @@
 # Day 25 - Raku 2026 Review
 
-How time flies. Yet another year has flown by.
+How time flies. Yet another year has flown by!
 
 ## New implementations
 
-The big news of 2026 is that there are now **three** additional implementations of the Raku Programming Language in development.  All of these additional implementations were started in 2026 and produce an executable that is able to run at least a very significant part of [roast, the Official Raku Test Suite](https://github.com/raku/roast#the-official-raku-test-suite).
+The **big** news of 2026 is that there are now **three** additional implementations of the Raku Programming Language in development.  All of these additional implementations were started in 2026 and produce an executable that is able to run at least a very significant part of [roast, the Official Raku Test Suite](https://github.com/raku/roast#the-official-raku-test-suite).
 
 In order of the project start date:
 - [Mutsu](https://tokuhirom.github.io/mutsu/) by *Tokuhiro Matsuno*.  A Raku implementation in [Rust](https://rust-lang.org).
-- [Raku++](https://deepsoft.online/software/rakupp) by *Andrew Shitov*.  A Raku implementation in plain C++17 without third-party dependencies.
-- [MicroRaku](https://opsbr.github.io/microraku/) by *Ryosuke Iwanaga*.  Raku 6.d for programs that fit on a small board.
+- [Raku++](https://deepsoft.online/software/rakupp) by *Andrew Shitov*.  A Raku implementation in plain [C++17](https://en.wikipedia.org/wiki/C%2B%2B17) without third-party dependencies.
+- [MicroRaku](https://opsbr.github.io/microraku/) by *Ryosuke Iwanaga*.  Raku 6.d for programs that fit on a small board, also based on Rust.
 
-What all of these new implementations have in common is the extensive use of LLMs in their development.
+What all of these new implementations have in common, is the extensive use of LLMs in their development.
 
 ### Collateral effects
 
@@ -23,7 +23,7 @@ This also made it necessary to change the name of the weekly blog post about the
 
 What Mutsu and Raku++ also bring, is the capability of running Raku programs **in the browser**, as can be seen on the [Raku Playground](https://raku.online) and [Raku Koans](https://koans.app/#/raku/), an interactive way to test your knowledge of the Raku Programming Language (by *Naoum Hankache* of [Raku Guide](https://raku.guide) fame).
 
-Having the capability to run Raku in the browser with Mutsu and Raku++, also made it painfully clear that the Rakudo Javascript backend had bitrotted beyond repair.  If therefore has been removed from the Rakudo code base in the upcoming 2026.12 release.
+Having the capability to run Raku in the browser with Mutsu and Raku++, also made it painfully clear that the Rakudo Javascript backend had bitrotted beyond repair.  It therefore has been removed from the Rakudo code base in the upcoming 2026.12 release.
 
 ### Associated Advent Posts
 
@@ -50,7 +50,7 @@ But there is now an Executive Board (in alphabetical order):
 
 With [Regulations](https://codeberg.org/RakuFoundation/FoundationDocuments/src/branch/main/RakuFoundationRegulations.md) that call for the election of a Supervisory Board in January.  That will be the first of such yearly elections.  Stay tuned for more information!
 
-The Raku Foundation can only do its work with your support, especially financially.  So please consider doing a [donation](https://raku.foundation/Donations)!
+> The Raku Foundation can only do its work with your support, especially financially.  So please consider doing a [donation](https://raku.foundation/Donations)!
 
 ## Sparky
 
@@ -159,7 +159,7 @@ The [Raku Documentation Project](https://github.com/raku/doc?tab=readme-ov-file#
 
 #### The complete course of the Raku Programming Language
 
-Many years ago a grant proposal was made to create a [complete course with exercises].  This grant was this year complete and resulted in [The Complete Course of the Raku Programming Language](https://andrewshitov.com/raku-books/the-raku-course/).
+Many years ago a grant proposal was made to create a [complete course with exercises](https://news.perlfoundation.org/post/grant_proposal_a_complete_perl).  This grant was completed this year and [made available](https://course.raku.org), but now also in the form of a book: [The Complete Course of the Raku Programming Language](https://andrewshitov.com/raku-books/the-raku-course/).
 
 #### Raku One-Liners
 
